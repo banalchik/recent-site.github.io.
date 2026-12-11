@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECENT — 3D Cyberpunk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 50% 20%,#111827 0%,#080b13 42%,#020308 100%);min-height:100vh;overflow-x:hidden}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid #ff334b35}
+.brand{font-weight:900;letter-spacing:5px;font-size:23px}.brand b{color:#ff334b}.sub{font-size:8px;letter-spacing:2px;color:#ff6a7c}
+.status{font-size:12px;color:#ff5265;border:1px solid #ff334b55;border-radius:30px;padding:8px 13px}
+nav{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:14px}
+button{cursor:pointer;color:#fff;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.2)}
+.navbtn{background:transparent;border:1px solid transparent;padding:10px 13px;border-radius:10px;color:#ddd}.navbtn.active{background:#ff263b24;color:#ff5265;border-color:#ff334b65}
+main{position:relative;z-index:2;max-width:900px;margin:auto;padding:10px 20px 50px}.page{display:none}.page.active{display:block;animation:fade .3s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:30px 0 35px}.tiny{font-size:10px;letter-spacing:3px;color:#ff6a7c}.hero h1{font-size:clamp(50px,12vw,92px);line-height:1;margin:24px 0 12px;letter-spacing:-4px;text-shadow:0 0 35px #ff183b88}.red{color:#ff334b}
+.orb{width:155px;height:155px;margin:12px auto 28px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffb4bc,#ff253f 25%,#790015 57%,#160007 75%);box-shadow:0 0 35px #ff173c88,inset -15px -15px 35px #000b,inset 10px 10px 25px #ffb2b866;position:relative;animation:float 5s ease-in-out infinite}
+.orb:after{content:"";position:absolute;inset:-12px;border:1px solid #ff3b55a0;border-radius:50%;transform:rotateX(70deg) rotateZ(-20deg)}
+@keyframes float{50%{transform:translateY(-14px) rotateY(15deg)}}
+p{color:#aaa;line-height:1.55}.hero p{font-size:14px}.primary{background:linear-gradient(110deg,#ff203c,#a90020);box-shadow:0 6px 25px #ff153c55;border:1px solid #ff7887;padding:12px 18px;border-radius:11px;font-weight:700}
+.glass{background:linear-gradient(145deg,#ffffff12,#ffffff04);border:1px solid #ff334b45;box-shadow:0 12px 40px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(14px);border-radius:18px}
+.secondary{padding:12px 18px;border:1px solid #ff334b55;border-radius:11px;background:#ffffff08}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tile{padding:19px;text-align:left;min-height:120px}.tile .symbol{font-size:25px;color:#ff4058}.tile strong{display:block;margin:7px 0}.tile p{font-size:12px;margin:0}
+.panel{padding:22px;margin-top:18px}.page h2{font-size:34px;margin:10px 0}.page>.tiny{margin-top:24px}
+label{display:block;font-size:14px;margin:14px 0}input,textarea,select{display:block;width:100%;margin-top:8px;background:#08080c;border:1px solid #79303c;border-radius:10px;padding:13px;color:white;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:#ff4058}
+.full{width:100%;margin-top:10px}.result{font-size:14px;margin-top:15px;color:#ddd}.item{padding:17px;margin:12px 0}.item p{font-size:14px;margin-bottom:0}
+.chatlog{min-height:100px;margin-bottom:14px}.bubble{padding:12px;border-radius:12px;margin:9px 0;background:#ffffff10;font-size:14px}.bubble.bot{background:#4a101d88}
+.avatar{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:auto;background:linear-gradient(140deg,#ff263f,#47000e);box-shadow:0 0 30px #ff263f66;font-size:32px;font-weight:900}
+footer{text-align:center;font-size:11px;color:#666;margin-top:50px;border-top:1px solid #ff334b30;padding-top:20px}
+@media(max-width:520px){header{padding:15px}.brand{font-size:19px}main{padding-left:14px;padding-right:14px}.grid{gap:9px}.tile{padding:14px}.hero{padding-top:25px}}
+
+#snowfall{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.glass{border-color:#64748b55;box-shadow:0 12px 40px #0009,inset 0 1px #ffffff12}
+.navbtn.active{background:#ff263b20;color:#ff6879;border-color:#ff526577}
+.tiny{color:#a7b6d2}
+.orb{background:radial-gradient(circle at 30% 25%,#f4f7ff,#8798b8 24%,#33415e 55%,#090e1b 78%);box-shadow:0 0 42px #8da7d955,inset -15px -15px 35px #000c,inset 10px 10px 25px #ffffff55}
+.orb:after{border-color:#b9c9e6aa}
+</style>
+</head>
+<body>
+<canvas id="snowfall" aria-hidden="true"></canvas>
+<header><div><div class="brand">RECENT<span class="red">.</span></div><div class="sub">NEXT GENERATION</div></div><div class="status">● ONLINE</div></header>
+<nav>
+<button class="navbtn active" data-page="home">⌂ Главная</button><button class="navbtn" data-page="create">✦ Создать сайт</button><button class="navbtn" data-page="projects">▣ Проекты</button><button class="navbtn" data-page="help">◈ Помощь</button><button class="navbtn" data-page="ask">? Вопрос</button><button class="navbtn" data-page="profile">♙ Профиль</button>
+</nav>
+<main>
+<section class="page active" id="home"><div class="hero"><div class="tiny">WELCOME TO THE FUTURE</div><div class="orb"></div><h1>RECENT<span class="red">.</span></h1><p>Твоя цифровая вселенная начинается здесь.</p><button class="primary" data-go="create">Создать сайт ↗</button> <button class="secondary" data-go="ask">Задать вопрос</button></div>
+<div class="grid">
+<button class="glass tile" data-go="create"><span class="symbol">✦</span><strong>Создать сайт</strong><p>Создавай свои проекты</p></button>
+<button class="glass tile" data-go="projects"><span class="symbol">▣</span><strong>Мои проекты</strong><p>Все созданные проекты</p></button>
+<button class="glass tile" data-go="help"><span class="symbol">◈</span><strong>Помощь</strong><p>Узнай, как всё работает</p></button>
+<button class="glass tile" data-go="ask"><span class="symbol">?</span><strong>Задать вопрос</strong><p>Напиши свой вопрос</p></button>
+<button class="glass tile" data-go="profile"><span class="symbol">♙</span><strong>Профиль</strong><p>Твоё пространство</p></button>
+</div><div class="glass panel" style="text-align:center"><div class="tiny">RECENT 3D EXPERIENCE</div><p>Explore. Create. Innovate.</p></div></section>
+<section class="page" id="create"><div class="tiny">CREATION STUDIO / 01</div><h2>Создать <span class="red">сайт.</span></h2><p>Расскажи, какой проект ты хочешь создать.</p><div class="glass panel">
+<label>Название проекта<input id="siteName" placeholder="Например, My Future"></label><label>Описание<textarea id="siteDesc" rows="4" placeholder="Опиши свой будущий сайт..."></textarea></label><label>Стиль<select id="siteStyle"><option>3D Cyberpunk</option><option>Минимализм</option><option>Futuristic</option><option>Gaming</option></select></label><button class="primary full" id="makeSite">Создать проект ↗</button><div class="result" id="createResult"></div></div></section>
+<section class="page" id="projects"><div class="tiny">PROJECT SPACE / 02</div><h2>Мои <span class="red">проекты.</span></h2><p>Здесь отображаются проекты, которые ты создал на этом устройстве.</p><div id="projectList" class="project-list"></div><button class="primary full" data-go="create">＋ Создать новый проект</button></section>
+<section class="page" id="help"><div class="tiny">SUPPORT CENTER / 02</div><h2>Центр <span class="red">помощи.</span></h2>
+<div class="glass item"><strong>✦ Как создать сайт?</strong><p>Открой раздел «Создать сайт», введи название и описание проекта, затем нажми кнопку создания.</p></div><div class="glass item"><strong>◈ Что такое RECENT?</strong><p>Это цифровая платформа для создания проектов, вопросов и управления профилем.</p></div><div class="glass item"><strong>♙ Как работает профиль?</strong><p>В профиле можно указать своё имя и посмотреть информацию о текущей сессии.</p></div></section>
+<section class="page" id="ask"><div class="tiny">AI INTERFACE / 03</div><h2>Задать <span class="red">вопрос.</span></h2><p>Напиши, что тебя интересует.</p><div class="glass panel"><div class="chatlog" id="chatLog"><div class="bubble bot">RECENT: Привет! Напиши свой вопрос. Я помогу подготовить ответ.</div></div><textarea id="question" rows="3" placeholder="Твой вопрос..."></textarea><button class="primary full" id="sendQuestion">Отправить ↗</button><p style="font-size:11px">Демонстрационный чат. Для настоящих ответов ИИ потребуется подключить сервер.</p></div></section>
+<section class="page" id="profile"><div class="tiny">USER SPACE / 04</div><h2>Мой <span class="red">профиль.</span></h2><div class="glass panel" style="text-align:center"><div class="avatar">R</div><h3 id="profileTitle">Пользователь RECENT</h3><p class="tiny">MEMBER</p><label style="text-align:left">Твоё имя<input id="profileName" placeholder="Введи имя"></label><button class="primary full" id="saveProfile">Сохранить профиль</button><p id="profileStatus" style="font-size:12px">Профиль демонстрационный</p></div></section>
+<footer>RECENT © 2026 · BUILT FOR THE FUTURE</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+// Animated 3D-style snowfall made of softly glowing dots.
+(()=>{const canvas=$('#snowfall'),ctx=canvas.getContext('2d');let w=0,h=0,dpr=1,flakes=[];const count=()=>Math.min(150,Math.floor(w*h/8500));function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:count()},()=>make(true));}function make(initial=false){let depth=Math.random();return{x:Math.random()*w,y:initial?Math.random()*h:-8,z:depth,r:.7+depth*2.1,vy:.35+depth*1.35,vx:(Math.random()-.5)*.45,phase:Math.random()*Math.PI*2,alpha:.22+depth*.62};}function frame(t){ctx.clearRect(0,0,w,h);for(const f of flakes){f.phase+=.009;f.x+=f.vx+Math.sin(f.phase)*.22;f.y+=f.vy;if(f.y>h+8){Object.assign(f,make());}if(f.x<-8)f.x=w+8;if(f.x>w+8)f.x=-8;ctx.beginPath();ctx.fillStyle=`rgba(218,231,255,${f.alpha})`;ctx.shadowColor='rgba(166,195,255,.55)';ctx.shadowBlur=f.z*8;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}ctx.shadowBlur=0;requestAnimationFrame(frame);}window.addEventListener('resize',resize,{passive:true});resize();requestAnimationFrame(frame);})();
+function go(page){if(page==='projects')renderProjects();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page||b.dataset.go)));
+function getProjects(){try{return JSON.parse(localStorage.getItem('recentProjects')||'[]')}catch(e){return []}}
+function renderProjects(){let list=$('#projectList'),items=getProjects();list.innerHTML='';if(!items.length){let empty=document.createElement('div');empty.className='glass panel';empty.textContent='Пока проектов нет. Создай свой первый проект!';list.append(empty);return;}items.forEach((project,index)=>{let card=document.createElement('div');card.className='glass item';let title=document.createElement('strong');title.textContent='✦ '+project.name;let desc=document.createElement('p');desc.textContent=(project.description||'Без описания')+' · Стиль: '+project.style;let remove=document.createElement('button');remove.className='secondary';remove.textContent='Удалить';remove.style.marginTop='12px';remove.onclick=()=>{let all=getProjects();all.splice(index,1);localStorage.setItem('recentProjects',JSON.stringify(all));renderProjects();};card.append(title,desc,remove);list.append(card);});}
+$('#makeSite').onclick=()=>{let n=$('#siteName').value.trim(),d=$('#siteDesc').value.trim(),s=$('#siteStyle').value;if(!n){$('#createResult').textContent='Введи название проекта.';return;}let all=getProjects();all.unshift({name:n,description:d,style:s,created:new Date().toISOString()});localStorage.setItem('recentProjects',JSON.stringify(all));$('#createResult').textContent='Проект «'+n+'» сохранён! Открой раздел «Проекты», чтобы посмотреть его.';renderProjects();};
+renderProjects();
+$('#sendQuestion').onclick=()=>{let q=$('#question').value.trim();if(!q)return;let a=document.createElement('div');a.className='bubble';a.textContent='Ты: '+q;$('#chatLog').append(a);let b=document.createElement('div');b.className='bubble bot';b.textContent='RECENT: Вопрос принят в демонстрационном интерфейсе. Для ответа на него подключи ИИ-сервер.';$('#chatLog').append(b);$('#question').value='';};
+$('#saveProfile').onclick=()=>{$('#profileTitle').textContent=$('#profileName').value.trim()||'Пользователь RECENT';$('#profileStatus').textContent='Имя обновлено в этой демонстрации.';};
+</script>
+</body></html>
